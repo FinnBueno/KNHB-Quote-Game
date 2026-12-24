@@ -14,6 +14,9 @@ import { useLocation, useParams } from "react-router-dom";
 import { QUERY_REFS } from "src/service/queries";
 import { registerGameId } from "src/hooks/use-game-id";
 import { useGameId } from "src/service/game/game-id-context";
+import { SignBox } from "src/molecules/sign";
+import Confetti from "react-confetti/dist/types/Confetti";
+import ReactConfetti from "react-confetti";
 
 export const QuotesPage: React.FC<{}> = () => {
   registerGameId();
@@ -37,7 +40,7 @@ export const QuotesPage: React.FC<{}> = () => {
         return prvs;
       }
     },
-    undefined
+    undefined,
   );
 
   const winners = [highest];
@@ -56,36 +59,48 @@ export const QuotesPage: React.FC<{}> = () => {
       setRevealAnswer(!!snapshot.val());
 
     QUERY_REFS.showAnswer({ gameId }).on("value", revealAnswer);
-    return () =>
-      QUERY_REFS.showAnswer({ gameId })
-        .off("value", revealAnswer);
+    return () => QUERY_REFS.showAnswer({ gameId }).off("value", revealAnswer);
   }, [gameId]);
 
   return (
     <PresentationTemplate>
       {hasFinished ? (
         <>
-          <Heading variant="heading2" color="background" textAlign="center">
+          <Heading
+            variant="heading2"
+            color="white"
+            sx={{
+              "-webkit-text-stroke": "6px black",
+              "paint-order": "stroke fill",
+            }}
+            textAlign="center"
+          >
             {winners.length > 1 ? "De winnaars zijn..." : "De winnaar is..."}
           </Heading>
           <Heading
             variant="heading1"
-            color="background"
+            color="white"
             fontSize="64px"
             textAlign="center"
+            sx={{
+              "-webkit-text-stroke": "10px black",
+              "paint-order": "stroke fill",
+            }}
           >
             {winners.length > 1 ? (
               <>
                 {_.slice(
                   winners.map((p) => p?.name),
                   0,
-                  winners.length - 1
+                  winners.length - 1,
                 ).join(", ")}{" "}
                 en {winners[winners.length - 1]?.name}
               </>
             ) : (
               <>{highest?.name}</>
             )}
+            !
+            <ReactConfetti />
           </Heading>
         </>
       ) : (
@@ -96,20 +111,30 @@ export const QuotesPage: React.FC<{}> = () => {
           <>
             <Heading
               variant="heading1"
-              color="background"
+              color="white"
               textAlign="center"
-              style={{ position: "absolute", top: 24, left: 0, right: 0 }}
+              sx={{
+                "-webkit-text-stroke": "10px black",
+                "paint-order": "stroke fill",
+                position: "absolute",
+                top: 24,
+                left: 0,
+                right: 0,
+              }}
             >
               {game.quote.id + 1} / {totalQuotes}
             </Heading>
-            <Heading
-              variant="heading1"
-              color="background"
-              fontSize="64px"
-              textAlign="center"
-            >
-              {game?.quote.content}
-            </Heading>
+            <SignBox minHeight="400px" maxHeight="70%" width="100%">
+              <Heading
+                variant="heading1"
+                color="text"
+                fontSize="64px"
+                textAlign="center"
+                m="auto"
+              >
+                {game?.quote.content}
+              </Heading>
+            </SignBox>
             <Flex
               style={{
                 alignItems: "flex-end",
@@ -138,19 +163,44 @@ export const QuotesPage: React.FC<{}> = () => {
             </Flex>
           </>
         ) : (
-          <Flex justifyContent="center" flexDirection="column" alignItems="center">
+          <Flex
+            justifyContent="center"
+            flexDirection="column"
+            alignItems="center"
+          >
             <Heading
               variant="heading1"
               fontSize="72px"
               textAlign="center"
-              color="background"
+              color="white"
+              sx={{
+                "-webkit-text-stroke": "10px black",
+                "paint-order": "stroke fill",
+              }}
             >
               Even rustig
             </Heading>
-            <Text variant="heading3" color="background" textAlign="center">
+            <Text
+              variant="heading3"
+              color="white"
+              textAlign="center"
+              sx={{
+                "-webkit-text-stroke": "6px black",
+                "paint-order": "stroke fill",
+              }}
+            >
               We gaan zo beginnen ☕
             </Text>
-            <Text variant="heading3" color="background" textAlign="center" my={4}>
+            <Text
+              variant="heading3"
+              color="white"
+              textAlign="center"
+              my={4}
+              sx={{
+                "-webkit-text-stroke": "6px black",
+                "paint-order": "stroke fill",
+              }}
+            >
               Scan deze jongen om te joinen!
             </Text>
             <QRCode value={`${window.location.origin}/player/${gameId}`} />

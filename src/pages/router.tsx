@@ -13,19 +13,23 @@ import { AdminGameSelectionPage } from "./admin/page";
 export const PageManager: React.FC<{}> = () => {
   const location = useLocation();
   return (
-    <Flex justifyContent="center" width="100%" height="auto" minHeight="100%">
-      <Flex flexDirection="column" width="100%" height="auto" minHeight="100%">
-        <Switch location={location}>
-          <Route path="/admin/:gameid" component={AdminPage} />
-          <Route path="/admin" exact component={AdminGameSelectionPage} />
-          <Route path="/settings" component={SettingsPage} />
-          <Route path="/quotes/:gameid" component={QuotesPage} />
-          <Route path="/quotes" exact component={QuotesGameSelectionPage} />
-          <Route path="/game/:gameid" component={PlayerPage} />
-          <Route path="/player/:gameid" component={StartPage} />
-          <Route path="/" component={ExplanationPage} />
-        </Switch>
-      </Flex>
+    <Flex
+      alignItems="center"
+      flexDirection="column"
+      width="100%"
+      height="100%"
+      minHeight="100%"
+    >
+      <Switch location={location}>
+        <Route path="/admin/:gameid" component={AdminPage} />
+        <Route path="/admin" exact component={AdminGameSelectionPage} />
+        <Route path="/settings" component={SettingsPage} />
+        <Route path="/quotes/:gameid" component={QuotesPage} />
+        <Route path="/quotes" exact component={QuotesGameSelectionPage} />
+        <Route path="/game/:gameid" component={PlayerPage} />
+        <Route path="/player/:gameid" component={StartPage} />
+        <Route path="/" component={ExplanationPage} />
+      </Switch>
     </Flex>
   );
 };
